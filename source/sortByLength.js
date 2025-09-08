@@ -10,10 +10,22 @@
  * 
  * @returns {Array<String>}
  */
-const sortByLength = (strings) => strings.sort((a, b) => a.length - b.length || a.localeCompare(b));
-
-// Пояснение кода. Создали основную стрелочную функцию, для ее реализации использутся
-// метод sort в качестве агрумента, который принимает только компаратор, который мы тоже сделали
-// в виде стрелочной функции с двумя аргументами. На выводе из этой функции у нас число
-// отрицательное не переставляем. Положительные не переставляем.если длины равны проверяем по
-//алфавиту при помощи стандартного компаратора.
+const sortByLength = (strings) =>{
+    if (strings.length == 0){
+        return "Вы должны ввести значения в массив"
+    }
+    if (!Array.isArray(strings)){
+        return "Это не массив"
+    }
+    if (strings.find(item => typeof item !== 'string')){
+        return "Массив должен состоять только из строк"
+    }
+    return strings.sort((a, b) => {
+        if (a.length - b.length != 0){
+            return a.length - b.length
+        }
+        if (a < b){
+            return -1
+        }
+    });
+}
