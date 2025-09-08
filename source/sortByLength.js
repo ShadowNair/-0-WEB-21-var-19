@@ -12,13 +12,13 @@
  */
 const sortByLength = (strings) =>{
     if (strings.length == 0){
-        return "Вы должны ввести значения в массив"
+        throw new TypeError("Массив пустой.")
     }
     if (!Array.isArray(strings)){
-        return "Это не массив"
+        throw new TypeError("Это не массив")
     }
     if (strings.find(item => typeof item !== 'string')){
-        return "Массив должен состоять только из строк"
+        throw new TypeError("В массиве не только строки")
     }
     return strings.sort((a, b) => {
         if (a.length - b.length != 0){

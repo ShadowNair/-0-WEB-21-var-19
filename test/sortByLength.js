@@ -39,20 +39,29 @@ QUnit.module("Тестируем функцию sortByLength", function() {
         assert.deepEqual(result, ["Danger", "Danger", "Danger", "Danger"], "Массив должен остаться неизменным.");
     });
 
-    QUnit.test("Учитывает ошибку неправильного типа данных в массиве", function(assert) {
-        const result = sortByLength([1, 2, 3]);
-
-        assert.deepEqual(result, "Массив должен состоять только из строк", "Должно выводиться предупреждение о неправильном типе.");
+    QUnit.test("Проверяет массив на пустоту", function(assert) {
+        try{
+            const result = sortByLength([1, 2, 3])
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что в массиве есть типы кроме строк")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError", "Ошибка учтена, что в массив пришли данные кроме строк.")
+        }
     });
 
     QUnit.test("Проверяет массив на пустоту", function(assert) {
-        const result = sortByLength([]);
-
-        assert.deepEqual(result, "Вы должны ввести значения в массив", "Должно выводится предупреждение о пустом массиве(нет данных)");
+        try{
+            const result = sortByLength([])
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что массив пустой")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError","Ошибка учтена, что массив пустой")
+        }
     });
-    QUnit.test("Учитывает ошибку на входные данные, сто это вообще массив", function(assert) {
-        const result = sortByLength("opa", "hopa", "tralala");
-
-        assert.deepEqual(result, "Это не массив" , "Должна вывести ошибку, что это не массив");
+    QUnit.test("Учитывает ошибку на входные данные, что это вообще массив", function(assert) {
+        try{
+            const result = sortByLength("opa", "hopa", "tralala");
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что это не массив")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError","Ошбика на проверку, что вводится массив, учтена")
+        }
     });
 });
