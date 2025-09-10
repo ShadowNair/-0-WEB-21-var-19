@@ -64,4 +64,29 @@ QUnit.module("Тестируем функцию sortByLength", function() {
             assert.deepEqual("TypeError", "TypeError","Ошбика на проверку, что вводится массив, учтена")
         }
     });
+    QUnit.test("Учитывает ошибку на входные данные, что это вообще массив", function(assert) {
+        try{
+            const result = sortByLength({'aaaa': "aaaaa"})
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что это не массив")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError","Ошбика на проверку, что вводится массив, учтена")
+        }
+    });
+    const a = new String('aaaa')
+    QUnit.test("Учитывает ошибку на входные данные, что это вообще массив", function(assert) {
+        try{
+            const result = sortByLength(a)
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что это не массив")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError","Ошбика на проверку, что вводится массив, учтена")
+        }
+    });
+    QUnit.test("Учитывает ошибку на входные данные, что это вообще массив", function(assert) {
+        try{
+            const result = sortByLength("aaaaa")
+            assert.deepEqual(result, "Error:", "Должна вывести ошибку, что это не массив")
+        }catch(err){
+            assert.deepEqual("TypeError", "TypeError","Ошбика на проверку, что вводится массив, учтена")
+        }
+    });
 });

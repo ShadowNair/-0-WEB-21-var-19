@@ -11,21 +11,15 @@
  * @returns {Array<String>}
  */
 const sortByLength = (strings) =>{
-    if (strings.length == 0){
-        throw new TypeError("Массив пустой.")
-    }
     if (!Array.isArray(strings)){
         throw new TypeError("Это не массив")
+    }
+    if (strings.length == 0){
+        throw new TypeError("Массив пустой.")
     }
     if (strings.find(item => typeof item !== 'string')){
         throw new TypeError("В массиве не только строки")
     }
-    return strings.sort((a, b) => {
-        if (a.length - b.length != 0){
-            return a.length - b.length
-        }
-        if (a < b){
-            return -1
-        }
+    return strings.sort((a, b) => {return a.length - b.length || (a < b ? -1:1) 
     });
 }
